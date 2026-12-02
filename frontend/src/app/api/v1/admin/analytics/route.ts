@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { adminService } from '@/server/services/admin.service';
 
+export const dynamic = 'force-dynamic';
+
 const MOCK_ANALYTICS = {
   activeRentals: 4,
   mrr: 3891,

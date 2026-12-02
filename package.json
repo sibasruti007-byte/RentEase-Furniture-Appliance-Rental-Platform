@@ -8,6 +8,8 @@
     "dev:backend": "cd backend && node ../node_modules/vitest/vitest.mjs",
     "build": "cd frontend && node ../node_modules/next/dist/bin/next build",
     "build:frontend": "cd frontend && node ../node_modules/next/dist/bin/next build",
+    "vercel-build": "npm run prisma:generate && npm run build",
+    "postinstall": "node -e \"const fs=require('fs');if(fs.existsSync('backend/prisma/schema.prisma'))require('child_process').execSync('node node_modules/prisma/build/index.js generate --schema=backend/prisma/schema.prisma',{stdio:'inherit'})\"",
     "start": "cd frontend && node ../node_modules/next/dist/bin/next start",
     "lint": "cd frontend && node ../node_modules/next/dist/bin/next lint",
     "typecheck": "cd backend && node ../node_modules/typescript/bin/tsc --noEmit && cd ../frontend && node ../node_modules/typescript/bin/tsc --noEmit && cd ..",
@@ -18,7 +20,7 @@
     "test:watch": "cd backend && node ../node_modules/vitest/vitest.mjs",
     "test:coverage": "cd backend && node ../node_modules/vitest/vitest.mjs run --coverage",
     "test:e2e": "cd frontend && node ../node_modules/@playwright/test/cli.js test",
-    "prisma:generate": "cd backend && node ../node_modules/prisma/build/index.js generate",
+    "prisma:generate": "node node_modules/prisma/build/index.js generate --schema=backend/prisma/schema.prisma",
     "prisma:push": "cd backend && node ../node_modules/prisma/build/index.js db push",
     "prisma:seed": "cd backend && node --loader ts-node/esm prisma/seed.ts"
   },
