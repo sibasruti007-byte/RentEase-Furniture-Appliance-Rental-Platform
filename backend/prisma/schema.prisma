@@ -1,0 +1,459 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  VENDOR
+  ADMIN
+}
+
+enum UnitStatus {
+  AVAILABLE
+  RESERVED
+  RENTED
+  MAINTENANCE
+  DAMAGED
+  RETIRED
+}
+
+enum RentalStatus {
+  SCHEDULED
+  ACTIVE
+  EXTENSION_PENDING
+  RETURN_SCHEDULED
+  CLOSED
+}
+
+enum TicketStatus {
+  OPEN
+  ASSIGNED
+  IN_PROGRESS
+  RESOLVED
+}
+
+enum DepositStatus {
+  HELD
+  REFUNDED
+  DEDUCTED
+}
+
+enum TaskType {
+  DELIVERY
+  PICKUP
+}
+
+enum TaskStatus {
+  PENDING
+  ASSIGNED
+  IN_TRANSIT
+  COMPLETED
+  FAILED
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  REFUNDED
+}
+
+enum ClaimStatus {
+  PENDING
+  APPROVED
+  DISPUTED
+  RESOLVED
+}
+
+enum DisputeStatus {
+  OPEN
+  UNDER_REVIEW
+  RESOLVED_CUSTOMER
+  RESOLVED_VENDOR
+}
+
+model User {
+  id            String               @id @default(cuid())
+  name          String
+  email         String               @unique
+  phone         String?
+  password      String?
+  role          Role                 @default(CUSTOMER)
+  addresses     Address[]
+  orders        Order[]
+  rentals       Rental[]
+  cart          Cart?
+  disputes      Dispute[]
+  auditLogs     AuditLog[]
+  vendorProfile Vendor?
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+
+  @@index([role])
+}
+
+model Address {
+  id            String         @id @default(cuid())
+  userId        String
+  name          String
+  phone         String
+  line1         String
+  line2         String?
+  city          String
+  state         String         @default("Karnataka")
+  pincode       String
+  isDefault     Boolean        @default(false)
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orders        Order[]
+  deliveryTasks DeliveryTask[]
+  createdAt     DateTime       @default(now())
+
+  @@index([userId])
+  @@index([pincode])
+}
+
+model City {
+  id           String          @id @default(cuid())
+  name         String          @unique
+  state        String
+  active       Boolean         @default(true)
+  serviceAreas ServiceArea[]
+  units        InventoryUnit[]
+  vendors      Vendor[]
+}
+
+model ServiceArea {
+  id        String   @id @default(cuid())
+  pincode   String
+  cityId    String
+  city      City     @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  areaName  String
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@unique([cityId, pincode])
+  @@index([pincode])
+  @@index([cityId])
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  slug        String    @unique
+  type        String    // FURNITURE | APPLIANCE
+  icon        String?
+  description String?
+  products    Product[]
+
+  @@index([type])
+}
+
+model Product {
+  id              String          @id @default(cuid())
+  name            String
+  slug            String          @unique
+  description     String
+  categoryId      String
+  category        Category        @relation(fields: [categoryId], references: [id])
+  monthlyRent     Decimal         @db.Decimal(10, 2)
+  securityDeposit Decimal         @db.Decimal(10, 2)
+  images          String[]
+  productImages   ProductImage[]
+  active          Boolean         @default(true)
+  featured        Boolean         @default(false)
+  dimensions      String?
+  material        String?
+  powerRating     String?
+  tenures         TenurePlan[]
+  units           InventoryUnit[]
+  orderItems      OrderItem[]
+  cartItems       CartItem[]
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  @@index([categoryId])
+  @@index([active])
+}
+
+model ProductImage {
+  id           String   @id @default(cuid())
+  productId    String
+  product      Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url          String
+  alt          String
+  isPrimary    Boolean  @default(false)
+  displayOrder Int      @default(0)
+
+  @@index([productId])
+}
+
+model TenurePlan {
+  id              String   @id @default(cuid())
+  productId       String
+  product         Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  months          Int      // 3, 6, 12
+  monthlyRent     Decimal  @db.Decimal(10, 2)
+  discountPercent Int      @default(0)
+
+  @@unique([productId, months])
+  @@index([productId])
+}
+
+model InventoryUnit {
+  id            String         @id @default(cuid())
+  productId     String
+  cityId        String
+  serialNo      String         @unique
+  status        UnitStatus     @default(AVAILABLE)
+  condition     String?        // NEW, EXCELLENT, GOOD
+  locationNotes String?
+  product       Product        @relation(fields: [productId], references: [id])
+  city          City           @relation(fields: [cityId], references: [id])
+  rentals       Rental[]
+  deliveryTasks DeliveryTask[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@index([productId, cityId, status])
+  @@index([cityId])
+  @@index([status])
+}
+
+model Cart {
+  id        String     @id @default(cuid())
+  userId    String?    @unique
+  user      User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     CartItem[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model CartItem {
+  id           String   @id @default(cuid())
+  cartId       String
+  cart         Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  productId    String
+  product      Product  @relation(fields: [productId], references: [id])
+  tenureMonths Int      @default(12)
+  quantity     Int      @default(1)
+  createdAt    DateTime @default(now())
+
+  @@unique([cartId, productId, tenureMonths])
+}
+
+model Order {
+  id             String        @id @default(cuid())
+  orderNumber    String        @unique
+  userId         String
+  user           User          @relation(fields: [userId], references: [id])
+  totalAmount    Decimal       @db.Decimal(10, 2)
+  rentAmount     Decimal       @db.Decimal(10, 2)
+  depositAmount  Decimal       @db.Decimal(10, 2)
+  deliveryFee    Decimal       @db.Decimal(10, 2) @default(0)
+  taxAmount      Decimal       @db.Decimal(10, 2) @default(0)
+  status         String        @default("CONFIRMED")
+  paymentRef     String?       @unique
+  addressId      String?
+  address        Address?      @relation(fields: [addressId], references: [id])
+  deliverySlotId String?
+  deliverySlot   DeliverySlot? @relation(fields: [deliverySlotId], references: [id])
+  items          OrderItem[]
+  rentals        Rental[]
+  payments       Payment[]
+  createdAt      DateTime      @default(now())
+
+  @@index([userId])
+}
+
+model OrderItem {
+  id              String   @id @default(cuid())
+  orderId         String
+  order           Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId       String
+  product         Product  @relation(fields: [productId], references: [id])
+  tenureMonths    Int
+  monthlyRent     Decimal  @db.Decimal(10, 2)
+  securityDeposit Decimal  @db.Decimal(10, 2)
+  quantity        Int      @default(1)
+
+  @@index([orderId])
+}
+
+model Rental {
+  id                  String               @id @default(cuid())
+  rentalNumber        String               @unique
+  userId              String
+  user                User                 @relation(fields: [userId], references: [id])
+  orderId             String?
+  order               Order?               @relation(fields: [orderId], references: [id])
+  unitId              String
+  unit                InventoryUnit        @relation(fields: [unitId], references: [id])
+  tenureMonths        Int
+  monthlyRent         Decimal              @db.Decimal(10, 2)
+  depositAmount       Decimal              @db.Decimal(10, 2)
+  startDate           DateTime
+  endDate             DateTime
+  status              RentalStatus         @default(SCHEDULED)
+  depositStatus       DepositStatus        @default(HELD)
+  maintenanceRequests MaintenanceRequest[]
+  damageClaims        DamageClaim[]
+  deliveryTasks       DeliveryTask[]
+  securityDeposit     SecurityDeposit?
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+
+  @@index([userId, status])
+  @@index([status])
+  @@index([unitId])
+}
+
+model DeliverySlot {
+  id            String         @id @default(cuid())
+  date          DateTime
+  timeWindow    String         // e.g. "10:00 AM - 01:00 PM", "02:00 PM - 06:00 PM"
+  capacity      Int            @default(10)
+  bookedCount   Int            @default(0)
+  active        Boolean        @default(true)
+  orders        Order[]
+  deliveryTasks DeliveryTask[]
+}
+
+model DeliveryTask {
+  id            String        @id @default(cuid())
+  taskType      TaskType
+  status        TaskStatus    @default(PENDING)
+  rentalId      String?
+  rental        Rental?       @relation(fields: [rentalId], references: [id])
+  unitId        String?
+  unit          InventoryUnit? @relation(fields: [unitId], references: [id])
+  addressId     String?
+  address       Address?      @relation(fields: [addressId], references: [id])
+  slotId        String?
+  slot          DeliverySlot? @relation(fields: [slotId], references: [id])
+  scheduledDate DateTime?
+  notes         String?
+  completedAt   DateTime?
+  createdAt     DateTime      @default(now())
+
+  @@index([status])
+  @@index([taskType])
+}
+
+model Payment {
+  id                String        @id @default(cuid())
+  orderId           String?
+  order             Order?        @relation(fields: [orderId], references: [id])
+  amount            Decimal       @db.Decimal(10, 2)
+  currency          String        @default("INR")
+  provider          String        // RAZORPAY | MOCK
+  providerPaymentId String?
+  providerOrderId   String?
+  status            PaymentStatus @default(PENDING)
+  idempotencyKey    String?       @unique
+  signature         String?
+  metadata          Json?
+  createdAt         DateTime      @default(now())
+
+  @@index([orderId])
+  @@index([status])
+}
+
+model SecurityDeposit {
+  id              String        @id @default(cuid())
+  rentalId        String        @unique
+  rental          Rental        @relation(fields: [rentalId], references: [id], onDelete: Cascade)
+  amount          Decimal       @db.Decimal(10, 2)
+  status          DepositStatus @default(HELD)
+  deductionReason String?
+  refundRef       String?
+  refundedAt      DateTime?
+  createdAt       DateTime      @default(now())
+
+  @@index([status])
+}
+
+model MaintenanceRequest {
+  id              String       @id @default(cuid())
+  ticketNumber    String       @unique
+  rentalId        String
+  rental          Rental       @relation(fields: [rentalId], references: [id], onDelete: Cascade)
+  issue           String
+  description     String?
+  priority        String       @default("MEDIUM") // LOW, MEDIUM, HIGH, URGENT
+  status          TicketStatus @default(OPEN)
+  resolvedAt      DateTime?
+  resolutionNotes String?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  @@index([rentalId])
+  @@index([status])
+}
+
+model DamageClaim {
+  id             String      @id @default(cuid())
+  rentalId       String
+  rental         Rental      @relation(fields: [rentalId], references: [id], onDelete: Cascade)
+  unitId         String?
+  description    String
+  estimatedCost  Decimal     @db.Decimal(10, 2)
+  deductedAmount Decimal     @db.Decimal(10, 2) @default(0)
+  status         ClaimStatus @default(PENDING)
+  disputes       Dispute[]
+  createdAt      DateTime    @default(now())
+  resolvedAt     DateTime?
+
+  @@index([rentalId])
+  @@index([status])
+}
+
+model Dispute {
+  id              String        @id @default(cuid())
+  claimId         String
+  claim           DamageClaim   @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  userId          String
+  user            User          @relation(fields: [userId], references: [id])
+  reason          String
+  status          DisputeStatus @default(OPEN)
+  resolutionNotes String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([claimId])
+  @@index([userId])
+}
+
+model Vendor {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  businessName String
+  gstin        String?
+  cityId       String
+  city         City     @relation(fields: [cityId], references: [id])
+  verified     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  @@index([cityId])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  action    String
+  entity    String
+  entityId  String?
+  details   Json?
+  ipAddress String?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([action])
+  @@index([entity])
+}

@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: rentease-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: rentease_user
+      POSTGRES_PASSWORD: rentease_secret
+      POSTGRES_DB: rentease_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - rentease_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rentease_user -d rentease_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Unified full-stack app service
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rentease-app
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: "postgresql://rentease_user:rentease_secret@postgres:5432/rentease_db?schema=public"
+      NEXTAUTH_URL: "http://localhost:3000"
+      NEXTAUTH_SECRET: "rentease-super-secret-jwt-key-minimum-32-chars-long"
+      RAZORPAY_KEY_ID: "rzp_test_rentease_key123"
+      RAZORPAY_KEY_SECRET: "rzp_test_secret_abc123"
+      RAZORPAY_WEBHOOK_SECRET: "webhook_secret_key_testing_456"
+      NODE_ENV: "production"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # Dedicated Frontend Service
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rentease-frontend
+    restart: always
+    ports:
+      - "3001:3000"
+    environment:
+      DATABASE_URL: "postgresql://rentease_user:rentease_secret@postgres:5432/rentease_db?schema=public"
+      NEXTAUTH_URL: "http://localhost:3001"
+      NEXTAUTH_SECRET: "rentease-super-secret-jwt-key-minimum-32-chars-long"
+      NODE_ENV: "production"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  rentease_pgdata:
