@@ -25,7 +25,7 @@ export const MOCK_CATEGORIES = [
   { id: 'cat-6', name: 'Refrigerators', slug: 'refrigerators', type: 'APPLIANCE', icon: 'Refrigerator', count: 5 },
   { id: 'cat-7', name: 'Washing Machines', slug: 'washing-machines', type: 'APPLIANCE', icon: 'Waves', count: 4 },
   { id: 'cat-8', name: 'Smart TVs & Entertainment', slug: 'televisions', type: 'APPLIANCE', icon: 'Tv', count: 4 },
-  { id: 'cat-9', name: 'Air Conditioners & Coolers', slug: 'air-conditioners', type: 'APPLIANCE', icon: 'Wind', count: 4 },
+  { id: 'cat-9', name: 'Air Conditioners & Coolers', slug: 'air-conditioners', type: 'APPLIANCE', icon: 'Wind', count: 2 },
   { id: 'cat-10', name: 'Microwaves & Kitchen', slug: 'kitchen-appliances', type: 'APPLIANCE', icon: 'Microwave', count: 4 },
 ];
 
@@ -738,28 +738,6 @@ export const MOCK_PRODUCTS: MockProduct[] = [
 
   // Air Conditioners & Coolers (More)
   {
-    id: 'prod-31',
-    name: '1.0 Ton 5-Star Copper Inverter Split Air Conditioner',
-    slug: '1-ton-5-star-inverter-ac',
-    category: 'Air Conditioners & Coolers',
-    categorySlug: 'air-conditioners',
-    categoryType: 'APPLIANCE',
-    monthlyRent: 1299,
-    securityDeposit: 2400,
-    powerRating: '5-Star BEE Rating 2026',
-    dimensions: 'Indoor: 31 x 8 x 11 inches',
-    featured: false,
-    images: [
-      '/images/split-ac.jpg',
-    ],
-    description: 'High ambient cooling inverter AC with PM 2.5 air purification filter, 100% grooved copper coils, and whisper-quiet night sleep mode.',
-    prices: {
-      '3M': { rent: 1624, deposit: 2400, discountPercent: 0 },
-      '6M': { rent: 1429, deposit: 2400, discountPercent: 12 },
-      '12M': { rent: 1299, deposit: 2400, discountPercent: 25 },
-    },
-  },
-  {
     id: 'prod-33',
     name: '35L Personal Tower Room Air Cooler with Digital Touch Display',
     slug: '35l-personal-tower-cooler',
@@ -779,28 +757,6 @@ export const MOCK_PRODUCTS: MockProduct[] = [
       '3M': { rent: 499, deposit: 750, discountPercent: 0 },
       '6M': { rent: 439, deposit: 750, discountPercent: 12 },
       '12M': { rent: 399, deposit: 750, discountPercent: 25 },
-    },
-  },
-  {
-    id: 'prod-34',
-    name: '70L Desert Air Cooler with Honeycomb Cooling Pads',
-    slug: '70l-desert-air-cooler',
-    category: 'Air Conditioners & Coolers',
-    categorySlug: 'air-conditioners',
-    categoryType: 'APPLIANCE',
-    monthlyRent: 549,
-    securityDeposit: 1000,
-    powerRating: 'Low Power 190W',
-    dimensions: '65 x 50 x 115 cm',
-    featured: false,
-    images: [
-      '/images/tower-cooler.jpg',
-    ],
-    description: 'Heavy airflow air cooler with multi-directional wheels, ice chamber, and inverter compatibility.',
-    prices: {
-      '3M': { rent: 686, deposit: 1000, discountPercent: 0 },
-      '6M': { rent: 604, deposit: 1000, discountPercent: 12 },
-      '12M': { rent: 549, deposit: 1000, discountPercent: 25 },
     },
   },
 

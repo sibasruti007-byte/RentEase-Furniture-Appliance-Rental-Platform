@@ -667,7 +667,7 @@ async function main() {
       ],
     },
 
-    // Air Conditioners & Coolers (4)
+    // Air Conditioners & Coolers (2)
     {
       name: '1.5 Ton 3-Star Dual Inverter Split AC (Copper Condenser)',
       slug: '1-5-ton-inverter-split-ac',
@@ -679,32 +679,6 @@ async function main() {
       dimensions: 'Indoor: 85 x 21 x 29 cm',
       images: [
         '/images/split-ac.jpg',
-      ],
-    },
-    {
-      name: '1.0 Ton 5-Star Smart Inverter Split AC with WiFi',
-      slug: '1-ton-5-star-inverter-split-ac',
-      categorySlug: 'air-conditioners',
-      monthlyRent: 1449,
-      securityDeposit: 3000,
-      description: 'Whisper-quiet AC suited for bedrooms up to 120 sq ft with mobile app control and scheduled sleep timers.',
-      powerRating: '5 Star BEE Inverter',
-      dimensions: 'Indoor: 80 x 20 x 28 cm',
-      images: [
-        '/images/split-ac.jpg',
-      ],
-    },
-    {
-      name: '70L Desert Air Cooler with Honeycomb Cooling Pads',
-      slug: '70l-desert-air-cooler',
-      categorySlug: 'air-conditioners',
-      monthlyRent: 549,
-      securityDeposit: 1000,
-      description: 'Heavy airflow desert cooler with multi-directional wheels, ice chamber, and inverter compatibility.',
-      powerRating: 'Low Power 190W',
-      dimensions: '65 x 50 x 115 cm',
-      images: [
-        '/images/tower-cooler.jpg',
       ],
     },
     {
