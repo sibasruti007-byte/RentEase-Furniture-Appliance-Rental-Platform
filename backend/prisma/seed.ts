@@ -678,7 +678,7 @@ async function main() {
       powerRating: '3 Star BEE Inverter',
       dimensions: 'Indoor: 85 x 21 x 29 cm',
       images: [
-        'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=800&q=80',
+        '/images/split-ac.jpg',
       ],
     },
     {
@@ -691,7 +691,7 @@ async function main() {
       powerRating: '5 Star BEE Inverter',
       dimensions: 'Indoor: 80 x 20 x 28 cm',
       images: [
-        'https://images.unsplash.com/photo-1585338107529-13afc5f02586?auto=format&fit=crop&w=800&q=80',
+        '/images/split-ac.jpg',
       ],
     },
     {
@@ -704,7 +704,7 @@ async function main() {
       powerRating: 'Low Power 190W',
       dimensions: '65 x 50 x 115 cm',
       images: [
-        'https://images.unsplash.com/photo-1585338107529-13afc5f02586?auto=format&fit=crop&w=800&q=80',
+        '/images/tower-cooler.jpg',
       ],
     },
     {
@@ -717,7 +717,7 @@ async function main() {
       powerRating: '140W Energy Saver',
       dimensions: '35 x 35 x 90 cm',
       images: [
-        'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=800&q=80',
+        '/images/tower-cooler.jpg',
       ],
     },
 

@@ -454,7 +454,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     dimensions: 'Indoor: 85 x 21 x 29 cm',
     featured: true,
     images: [
-      'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=800&q=80',
+      '/images/split-ac.jpg',
     ],
     description: 'High efficiency cooling designed for Indian summers up to 52°C. Includes 4-in-1 convertible modes and antibacterial filter.',
     prices: {
@@ -750,13 +750,57 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     dimensions: 'Indoor: 31 x 8 x 11 inches',
     featured: false,
     images: [
-      'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80',
+      '/images/split-ac.jpg',
     ],
     description: 'High ambient cooling inverter AC with PM 2.5 air purification filter, 100% grooved copper coils, and whisper-quiet night sleep mode.',
     prices: {
       '3M': { rent: 1624, deposit: 2400, discountPercent: 0 },
       '6M': { rent: 1429, deposit: 2400, discountPercent: 12 },
       '12M': { rent: 1299, deposit: 2400, discountPercent: 25 },
+    },
+  },
+  {
+    id: 'prod-33',
+    name: '35L Personal Tower Room Air Cooler with Digital Touch Display',
+    slug: '35l-personal-tower-cooler',
+    category: 'Air Conditioners & Coolers',
+    categorySlug: 'air-conditioners',
+    categoryType: 'APPLIANCE',
+    monthlyRent: 399,
+    securityDeposit: 750,
+    powerRating: '140W Energy Saver',
+    dimensions: '35 x 35 x 90 cm',
+    featured: true,
+    images: [
+      '/images/tower-cooler.jpg',
+    ],
+    description: 'Slim vertical digital tower air cooler with touch LED panel, dust filter, timer control, and silent high-throw blower technology.',
+    prices: {
+      '3M': { rent: 499, deposit: 750, discountPercent: 0 },
+      '6M': { rent: 439, deposit: 750, discountPercent: 12 },
+      '12M': { rent: 399, deposit: 750, discountPercent: 25 },
+    },
+  },
+  {
+    id: 'prod-34',
+    name: '70L Desert Air Cooler with Honeycomb Cooling Pads',
+    slug: '70l-desert-air-cooler',
+    category: 'Air Conditioners & Coolers',
+    categorySlug: 'air-conditioners',
+    categoryType: 'APPLIANCE',
+    monthlyRent: 549,
+    securityDeposit: 1000,
+    powerRating: 'Low Power 190W',
+    dimensions: '65 x 50 x 115 cm',
+    featured: false,
+    images: [
+      '/images/tower-cooler.jpg',
+    ],
+    description: 'Heavy airflow air cooler with multi-directional wheels, ice chamber, and inverter compatibility.',
+    prices: {
+      '3M': { rent: 686, deposit: 1000, discountPercent: 0 },
+      '6M': { rent: 604, deposit: 1000, discountPercent: 12 },
+      '12M': { rent: 549, deposit: 1000, discountPercent: 25 },
     },
   },
 
