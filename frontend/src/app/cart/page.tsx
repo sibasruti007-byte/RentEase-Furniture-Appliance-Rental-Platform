@@ -95,9 +95,13 @@ export default function CartPage() {
                   </div>
 
                   {/* Tenure Picker Chips */}
-                  <div className="flex items-center gap-1.5 mt-2.5">
+                  <div className="flex flex-wrap items-center gap-1.5 mt-2.5">
                     <span className="text-[11px] text-stone-500 font-medium">Tenure:</span>
-                    {([3, 6, 12] as const).map((months) => (
+                    {([
+                      { months: 3 as const, discount: 10 },
+                      { months: 6 as const, discount: 18 },
+                      { months: 12 as const, discount: 25 },
+                    ]).map(({ months, discount }) => (
                       <button
                         key={months}
                         onClick={() => updateTenure(item.id, months)}
@@ -107,7 +111,7 @@ export default function CartPage() {
                             : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
                         }`}
                       >
-                        {months}M {months === 12 && '★'}
+                        {months}M {months === 12 && '★'} · {discount}% OFF
                       </button>
                     ))}
                   </div>

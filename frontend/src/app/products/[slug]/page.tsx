@@ -208,13 +208,19 @@ export default function ProductDetailPage({
               <div className="flex items-center justify-between text-xs font-bold text-stone-700 mb-2.5">
                 <span>Select Rental Tenure:</span>
                 <span className="text-teal-700">
-                  {selectedTenure === '12M' ? 'Save 25% (Best Value)' : selectedTenure === '6M' ? 'Save 12%' : 'Flexible Short-Term'}
+                  {selectedTenure === '12M'
+                    ? `Save ${currentPrice.discountPercent ?? 25}% (Best Value)`
+                    : selectedTenure === '6M'
+                    ? `Save ${currentPrice.discountPercent ?? 18}% (Mid-Term Deal)`
+                    : `Save ${currentPrice.discountPercent ?? 10}% (Short-Term Offer)`}
                 </span>
               </div>
 
               <div className="grid grid-cols-3 gap-2">
                 {(['3M', '6M', '12M'] as const).map((tenure) => {
                   const tPrice = product.prices[tenure];
+                  const discount =
+                    tPrice.discountPercent ?? (tenure === '12M' ? 25 : tenure === '6M' ? 18 : 10);
                   const isSelected = selectedTenure === tenure;
                   return (
                     <button
@@ -228,11 +234,15 @@ export default function ProductDetailPage({
                     >
                       <div className="flex items-center justify-between text-xs font-bold text-stone-900">
                         <span>{tenure}</span>
-                        {tenure === '12M' && (
-                          <span className="text-[10px] bg-amber-500 text-stone-950 px-1.5 py-0.2 rounded font-extrabold">
-                            ★ Top
-                          </span>
-                        )}
+                        <span
+                          className={`text-[10px] px-1.5 py-0.2 rounded font-extrabold ${
+                            tenure === '12M'
+                              ? 'bg-amber-500 text-stone-950'
+                              : 'bg-teal-100 text-teal-800'
+                          }`}
+                        >
+                          {tenure === '12M' ? `★ ${discount}% OFF` : `${discount}% OFF`}
+                        </span>
                       </div>
                       <p className="text-sm font-extrabold text-teal-900 mt-1">
                         ₹{tPrice.rent.toLocaleString('en-IN')}

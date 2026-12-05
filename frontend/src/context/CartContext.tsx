@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { MOCK_PRODUCTS } from '@/server/mock-data/products';
 
 export interface CartItem {
   id: string;
@@ -171,14 +172,17 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setItems((prev) => {
       const next = prev.map((item) => {
         if (item.id === id) {
+          const tenureKey = `${newTenure}M` as '3M' | '6M' | '12M';
+          const catalogProduct = MOCK_PRODUCTS.find((p) => p.id === item.productId);
           const rent =
             newRent !== undefined
               ? newRent
-              : newTenure === 3
-              ? Math.round(item.monthlyRent * 1.25)
-              : newTenure === 6
-              ? Math.round(item.monthlyRent * 1.1)
-              : item.monthlyRent;
+              : catalogProduct?.prices?.[tenureKey]?.rent ??
+                (newTenure === 3
+                  ? Math.round(item.monthlyRent * 1.15)
+                  : newTenure === 6
+                  ? Math.round(item.monthlyRent * 1.04)
+                  : item.monthlyRent);
           return {
             ...item,
             id: `${item.productId}-${newTenure}M`,

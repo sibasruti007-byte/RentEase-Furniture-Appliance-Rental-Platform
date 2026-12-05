@@ -10,12 +10,17 @@ interface ProductCardProps {
   rating?: number;
   reviewsCount?: number;
   deliveryTag?: string;
-  prices: Record<string, { rent: number; deposit: number }>;
+  prices: Record<string, { rent: number; deposit: number; discountPercent?: number }>;
   onRentNow: (id: string, tenure: string) => void;
   slug?: string;
 }
 
 const DEFAULT_FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80';
+const TENURE_DEFAULT_DISCOUNTS: Record<'3M' | '6M' | '12M', number> = {
+  '3M': 10,
+  '6M': 18,
+  '12M': 25,
+};
 
 export const RentEaseProductCard: React.FC<ProductCardProps> = ({
   id,
@@ -101,23 +106,37 @@ export const RentEaseProductCard: React.FC<ProductCardProps> = ({
         <div className="pt-2 border-t border-stone-100">
           <div className="flex items-center justify-between text-[11px] font-medium text-stone-600 mb-1.5">
             <span>Tenure:</span>
-            {selectedTenure === '12M' && <span className="text-teal-700 font-bold">Save up to 25%</span>}
+            <span className="text-teal-700 font-bold">
+              Save {current.discountPercent ?? TENURE_DEFAULT_DISCOUNTS[selectedTenure]}%
+            </span>
           </div>
           <div className="grid grid-cols-3 gap-1 bg-stone-100/90 p-1 rounded-xl">
-            {(['3M', '6M', '12M'] as const).map((tenure) => (
-              <button
-                key={tenure}
-                type="button"
-                onClick={() => setSelectedTenure(tenure)}
-                className={`text-xs py-1.5 rounded-lg font-medium transition-all ${
-                  selectedTenure === tenure
-                    ? 'bg-teal-700 text-white shadow-sm font-semibold'
-                    : 'text-stone-600 hover:text-stone-900'
-                }`}
-              >
-                {tenure} {tenure === '12M' && '★'}
-              </button>
-            ))}
+            {(['3M', '6M', '12M'] as const).map((tenure) => {
+              const disc = prices[tenure]?.discountPercent ?? TENURE_DEFAULT_DISCOUNTS[tenure];
+              return (
+                <button
+                  key={tenure}
+                  type="button"
+                  onClick={() => setSelectedTenure(tenure)}
+                  className={`text-xs py-1.5 rounded-lg font-medium transition-all flex flex-col items-center leading-tight ${
+                    selectedTenure === tenure
+                      ? 'bg-teal-700 text-white shadow-sm font-semibold'
+                      : 'text-stone-600 hover:text-stone-900'
+                  }`}
+                >
+                  <span>
+                    {tenure} {tenure === '12M' && '★'}
+                  </span>
+                  <span
+                    className={`text-[9px] font-bold ${
+                      selectedTenure === tenure ? 'text-amber-300' : 'text-teal-700'
+                    }`}
+                  >
+                    {disc}% OFF
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
           {/* Pricing & CTA */}
