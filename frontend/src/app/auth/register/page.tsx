@@ -35,7 +35,10 @@ export default function RegisterPage() {
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.error || 'Failed to register account.');
+        const firstFieldError = data.details
+          ? Object.values(data.details).flat()[0]
+          : undefined;
+        setError((firstFieldError as string) || data.error || 'Failed to register account.');
         setLoading(false);
       } else {
         setSuccess('Account created successfully! Redirecting to login...');
