@@ -36,7 +36,7 @@ export default function CheckoutPage() {
     pincode: '560102',
   });
 
-  const [pincodeStatus, setPincodeStatus] = useState<'verified' | 'unserviceable'>('verified');
+  const [pincodeStatus, setPincodeStatus] = useState<'verified' | 'incomplete' | 'unserviceable'>('verified');
   const [selectedSlot, setSelectedSlot] = useState('slot-1-morning');
   const [isProcessing, setIsProcessing] = useState(false);
   const [orderCompleted, setOrderCompleted] = useState<any>(null);
@@ -57,14 +57,16 @@ export default function CheckoutPage() {
   const totalAmount = totalMonthlyRent > 0 ? grandTotalDueNow : rentAmount + depositAmount + deliveryFee + gstAmount;
 
   const handlePincodeChange = (pin: string) => {
-    const clean = pin.replace(/\D/g, '');
-    setAddress({ ...address, pincode: clean });
+    const clean = pin.replace(/\D/g, '').slice(0, 6);
+    setAddress((prev) => ({ ...prev, pincode: clean }));
     if (clean.length === 6) {
       if (['560034', '560001', '560102', '400001', '400050', '110001', '122001', '500001', '411001'].includes(clean)) {
         setPincodeStatus('verified');
       } else {
         setPincodeStatus('verified'); // Demo fallback
       }
+    } else {
+      setPincodeStatus('incomplete');
     }
   };
 
@@ -245,25 +247,48 @@ export default function CheckoutPage() {
               </div>
 
               <div>
-                <label className="block text-stone-700 font-semibold mb-1">
-                  6-Digit Indian PIN Code
-                </label>
+                <div className="flex items-center justify-between mb-1">
+                  <label htmlFor="checkout-pincode" className="block text-stone-700 font-semibold">
+                    6-Digit Indian PIN Code
+                  </label>
+                  {address.pincode.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => handlePincodeChange('')}
+                      className="text-[11px] font-semibold text-teal-700 hover:text-teal-800"
+                    >
+                      Change
+                    </button>
+                  )}
+                </div>
                 <input
+                  id="checkout-pincode"
                   type="text"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  autoComplete="postal-code"
                   maxLength={6}
+                  placeholder="Enter 6-digit PIN code"
                   value={address.pincode}
                   onChange={(e) => handlePincodeChange(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-300 font-medium"
+                  className="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-stone-900 placeholder:text-stone-400 font-medium focus:outline-none focus:ring-2 focus:ring-teal-700"
                 />
               </div>
             </div>
 
-            {pincodeStatus === 'verified' && (
+            {pincodeStatus === 'verified' && address.pincode.length === 6 && (
               <div className="flex items-center gap-1.5 text-xs text-emerald-800 bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-200">
                 <CheckCircle className="w-4 h-4 text-emerald-600 flex-shrink-0" />
                 <span>
                   Delivery confirmed for pincode <b>{address.pincode}</b>. Free doorstep installation within 24 hours.
                 </span>
+              </div>
+            )}
+
+            {pincodeStatus === 'incomplete' && (
+              <div className="flex items-center gap-1.5 text-xs text-amber-800 bg-amber-50 px-3 py-2 rounded-xl border border-amber-200">
+                <AlertCircle className="w-4 h-4 text-amber-600 flex-shrink-0" />
+                <span>Enter all 6 digits of your delivery PIN code.</span>
               </div>
             )}
           </div>

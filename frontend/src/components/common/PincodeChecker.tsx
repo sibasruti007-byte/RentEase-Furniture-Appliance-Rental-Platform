@@ -41,21 +41,31 @@ export const PincodeChecker: React.FC<PincodeCheckerProps> = ({ onServiceableFou
     }
   };
 
+  const inputRef = React.useRef<HTMLInputElement>(null);
+
   return (
     <div className="bg-white/95 backdrop-blur-sm rounded-2xl p-4 shadow-sm border border-stone-200/90 max-w-lg w-full">
-      <form onSubmit={handleCheck} className="flex gap-2">
-        <div className="relative flex-1">
-          <MapPin className="w-5 h-5 text-teal-700 absolute left-3 top-1/2 -translate-y-1/2" />
+      <form onSubmit={handleCheck} className="flex flex-col sm:flex-row gap-2">
+        <div
+          className="relative flex-1 min-w-0 cursor-text"
+          onClick={() => inputRef.current?.focus()}
+        >
+          <MapPin className="w-5 h-5 text-teal-700 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none z-10" />
           <input
+            ref={inputRef}
             type="text"
+            inputMode="numeric"
+            pattern="[0-9]*"
+            autoComplete="postal-code"
+            aria-label="Enter 6-digit delivery pincode"
             maxLength={6}
             value={pincode}
             onChange={(e) => {
-              setPincode(e.target.value.replace(/\D/g, ''));
+              setPincode(e.target.value.replace(/\D/g, '').slice(0, 6));
               if (status !== 'idle') setStatus('idle');
             }}
             placeholder="Enter 6-digit delivery pincode (e.g. 560034)"
-            className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-stone-300 text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-teal-700 font-medium"
+            className="relative w-full pl-10 pr-3 py-2.5 rounded-xl border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-teal-700 font-medium"
           />
         </div>
         <button
