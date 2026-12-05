@@ -99,7 +99,7 @@ export default function CartPage() {
                     <span className="text-[11px] text-stone-500 font-medium">Tenure:</span>
                     {([
                       { months: 3 as const, discount: 10 },
-                      { months: 6 as const, discount: 18 },
+                      { months: 6 as const, discount: 15 },
                       { months: 12 as const, discount: 25 },
                     ]).map(({ months, discount }) => (
                       <button

@@ -73,7 +73,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Handcrafted solid Sheesham wood queen-size bed with smooth hydraulic box storage and headboard shelving. Built for long-term comfort and durability.',
     prices: {
       '3M': { rent: 976, deposit: 1500, discountPercent: 10 },
-      '6M': { rent: 883, deposit: 1500, discountPercent: 18 },
+      '6M': { rent: 908, deposit: 1500, discountPercent: 15 },
       '12M': { rent: 849, deposit: 1500, discountPercent: 25 },
     },
   },
@@ -95,7 +95,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Ideal compact single bed designed for students and bachelor studios. Includes medium-firm memory foam mattress with hypoallergenic cotton cover.',
     prices: {
       '3M': { rent: 574, deposit: 999, discountPercent: 10 },
-      '6M': { rent: 519, deposit: 999, discountPercent: 18 },
+      '6M': { rent: 534, deposit: 999, discountPercent: 15 },
       '12M': { rent: 499, deposit: 999, discountPercent: 25 },
     },
   },
@@ -117,7 +117,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Luxurious king bed with tufted velvet fabric headboard and reinforced solid metal slat foundation. Elevates master bedrooms.',
     prices: {
       '3M': { rent: 1379, deposit: 2200, discountPercent: 10 },
-      '6M': { rent: 1247, deposit: 2200, discountPercent: 18 },
+      '6M': { rent: 1283, deposit: 2200, discountPercent: 15 },
       '12M': { rent: 1199, deposit: 2200, discountPercent: 25 },
     },
   },
@@ -139,7 +139,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Reversible orthopedic mattress featuring firm support on one side and plush memory foam on the other.',
     prices: {
       '3M': { rent: 459, deposit: 750, discountPercent: 10 },
-      '6M': { rent: 415, deposit: 750, discountPercent: 18 },
+      '6M': { rent: 427, deposit: 750, discountPercent: 15 },
       '12M': { rent: 399, deposit: 750, discountPercent: 25 },
     },
   },
@@ -161,7 +161,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Heavy gauge steel twin-over-twin bunk bed with integrated ladders. Excellent for roommates sharing an apartment.',
     prices: {
       '3M': { rent: 1034, deposit: 1600, discountPercent: 10 },
-      '6M': { rent: 935, deposit: 1600, discountPercent: 18 },
+      '6M': { rent: 962, deposit: 1600, discountPercent: 15 },
       '12M': { rent: 899, deposit: 1600, discountPercent: 25 },
     },
   },
@@ -185,7 +185,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Scandinavian minimalist 3-seater sofa with high resilience foam cushions and solid oak tapered legs.',
     prices: {
       '3M': { rent: 1091, deposit: 1800, discountPercent: 10 },
-      '6M': { rent: 987, deposit: 1800, discountPercent: 18 },
+      '6M': { rent: 1015, deposit: 1800, discountPercent: 15 },
       '12M': { rent: 949, deposit: 1800, discountPercent: 25 },
     },
   },
@@ -207,7 +207,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Spacious 5-seater corner sectional with extra wide chaise lounge, spill-resistant upholstery, and removable covers.',
     prices: {
       '3M': { rent: 1839, deposit: 3000, discountPercent: 10 },
-      '6M': { rent: 1663, deposit: 3000, discountPercent: 18 },
+      '6M': { rent: 1711, deposit: 3000, discountPercent: 15 },
       '12M': { rent: 1599, deposit: 3000, discountPercent: 25 },
     },
   },
@@ -229,7 +229,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Iconic wingback lounge chair with matching footrest ottoman. Perfect reading nook companion.',
     prices: {
       '3M': { rent: 631, deposit: 1000, discountPercent: 10 },
-      '6M': { rent: 571, deposit: 1000, discountPercent: 18 },
+      '6M': { rent: 587, deposit: 1000, discountPercent: 15 },
       '12M': { rent: 549, deposit: 1000, discountPercent: 25 },
     },
   },
@@ -251,7 +251,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Space-saving 2-seater sofa that seamlessly converts into a comfortable double bed in seconds.',
     prices: {
       '3M': { rent: 976, deposit: 1500, discountPercent: 10 },
-      '6M': { rent: 883, deposit: 1500, discountPercent: 18 },
+      '6M': { rent: 908, deposit: 1500, discountPercent: 15 },
       '12M': { rent: 849, deposit: 1500, discountPercent: 25 },
     },
   },
@@ -273,7 +273,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Designed specifically for cozy 1BHKs and compact living spaces with comfortable deep cushioning.',
     prices: {
       '3M': { rent: 804, deposit: 1200, discountPercent: 10 },
-      '6M': { rent: 727, deposit: 1200, discountPercent: 18 },
+      '6M': { rent: 748, deposit: 1200, discountPercent: 15 },
       '12M': { rent: 699, deposit: 1200, discountPercent: 25 },
     },
   },
@@ -297,7 +297,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Class-4 gas lift ergonomic chair with adjustable 3D armrests, dynamic lumbar support, and breathable Korean mesh.',
     prices: {
       '3M': { rent: 516, deposit: 800, discountPercent: 10 },
-      '6M': { rent: 467, deposit: 800, discountPercent: 18 },
+      '6M': { rent: 480, deposit: 800, discountPercent: 15 },
       '12M': { rent: 449, deposit: 800, discountPercent: 25 },
     },
   },
@@ -319,7 +319,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Electric standing desk with 4 memory presets, whisper-quiet dual motors, and integrated cable management tray.',
     prices: {
       '3M': { rent: 1034, deposit: 1800, discountPercent: 10 },
-      '6M': { rent: 935, deposit: 1800, discountPercent: 18 },
+      '6M': { rent: 962, deposit: 1800, discountPercent: 15 },
       '12M': { rent: 899, deposit: 1800, discountPercent: 25 },
     },
   },
@@ -343,7 +343,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Direct cool single door refrigerator with smart inverter technology, toughened glass shelves, and anti-bacterial gasket.',
     prices: {
       '3M': { rent: 804, deposit: 1400, discountPercent: 10 },
-      '6M': { rent: 727, deposit: 1400, discountPercent: 18 },
+      '6M': { rent: 748, deposit: 1400, discountPercent: 15 },
       '12M': { rent: 699, deposit: 1400, discountPercent: 25 },
     },
   },
@@ -365,7 +365,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Frost-free double door refrigerator with convertible zone, multi-air flow system, and digital inverter compressor.',
     prices: {
       '3M': { rent: 1206, deposit: 2000, discountPercent: 10 },
-      '6M': { rent: 1091, deposit: 2000, discountPercent: 18 },
+      '6M': { rent: 1122, deposit: 2000, discountPercent: 15 },
       '12M': { rent: 1049, deposit: 2000, discountPercent: 25 },
     },
   },
@@ -389,7 +389,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Effortless top load automatic washer with stainless steel drum, fuzzy logic control, and 8 wash programs.',
     prices: {
       '3M': { rent: 861, deposit: 1500, discountPercent: 10 },
-      '6M': { rent: 779, deposit: 1500, discountPercent: 18 },
+      '6M': { rent: 801, deposit: 1500, discountPercent: 15 },
       '12M': { rent: 749, deposit: 1500, discountPercent: 25 },
     },
   },
@@ -411,7 +411,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Front load washer with built-in steam wash heater, 1200 RPM spin speed, and silent BLDC motor.',
     prices: {
       '3M': { rent: 1321, deposit: 2200, discountPercent: 10 },
-      '6M': { rent: 1195, deposit: 2200, discountPercent: 18 },
+      '6M': { rent: 1229, deposit: 2200, discountPercent: 15 },
       '12M': { rent: 1149, deposit: 2200, discountPercent: 25 },
     },
   },
@@ -435,7 +435,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Frameless 4K UHD smart TV with Dolby Vision, HDR10+, built-in Chromecast, and voice remote control.',
     prices: {
       '3M': { rent: 1149, deposit: 2000, discountPercent: 10 },
-      '6M': { rent: 1039, deposit: 2000, discountPercent: 18 },
+      '6M': { rent: 1069, deposit: 2000, discountPercent: 15 },
       '12M': { rent: 999, deposit: 2000, discountPercent: 25 },
     },
   },
@@ -459,7 +459,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'High efficiency cooling designed for Indian summers up to 52°C. Includes 4-in-1 convertible modes and antibacterial filter.',
     prices: {
       '3M': { rent: 1954, deposit: 3500, discountPercent: 10 },
-      '6M': { rent: 1767, deposit: 3500, discountPercent: 18 },
+      '6M': { rent: 1818, deposit: 3500, discountPercent: 15 },
       '12M': { rent: 1699, deposit: 3500, discountPercent: 25 },
     },
   },
@@ -481,7 +481,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'All-in-one convection microwave for baking, grilling, reheating, and defrosting with ceramic enamel cavity.',
     prices: {
       '3M': { rent: 631, deposit: 1100, discountPercent: 10 },
-      '6M': { rent: 571, deposit: 1100, discountPercent: 18 },
+      '6M': { rent: 587, deposit: 1100, discountPercent: 15 },
       '12M': { rent: 549, deposit: 1100, discountPercent: 25 },
     },
   },
@@ -503,7 +503,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: '8-litre storage purifier purifying borewell and tanker water up to 2000 TDS with free filter maintenance included.',
     prices: {
       '3M': { rent: 574, deposit: 1000, discountPercent: 10 },
-      '6M': { rent: 519, deposit: 1000, discountPercent: 18 },
+      '6M': { rent: 534, deposit: 1000, discountPercent: 15 },
       '12M': { rent: 499, deposit: 1000, discountPercent: 25 },
     },
   },
@@ -527,7 +527,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Compact 4-seater dining table set crafted from seasoned Sheesham wood with high-density upholstered foam seats.',
     prices: {
       '3M': { rent: 919, deposit: 1400, discountPercent: 10 },
-      '6M': { rent: 831, deposit: 1400, discountPercent: 18 },
+      '6M': { rent: 855, deposit: 1400, discountPercent: 15 },
       '12M': { rent: 799, deposit: 1400, discountPercent: 25 },
     },
   },
@@ -549,7 +549,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Space-saving foldable drop-leaf dining table with 2 sleek metal frame chairs. Ideal for 1BHKs and studio apartments.',
     prices: {
       '3M': { rent: 516, deposit: 800, discountPercent: 10 },
-      '6M': { rent: 467, deposit: 800, discountPercent: 18 },
+      '6M': { rent: 480, deposit: 800, discountPercent: 15 },
       '12M': { rent: 449, deposit: 800, discountPercent: 25 },
     },
   },
@@ -571,7 +571,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Elegant 10mm toughened glass top dining table with sculpted beechwood legs and 6 ergonomic contoured dining chairs.',
     prices: {
       '3M': { rent: 1379, deposit: 2200, discountPercent: 10 },
-      '6M': { rent: 1247, deposit: 2200, discountPercent: 18 },
+      '6M': { rent: 1283, deposit: 2200, discountPercent: 15 },
       '12M': { rent: 1199, deposit: 2200, discountPercent: 25 },
     },
   },
@@ -595,7 +595,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Spacious 3-door wardrobe with full-length dressing mirror, sturdy hanging rod, multiple shelving compartments, and private lockable drawer.',
     prices: {
       '3M': { rent: 861, deposit: 1300, discountPercent: 10 },
-      '6M': { rent: 779, deposit: 1300, discountPercent: 18 },
+      '6M': { rent: 801, deposit: 1300, discountPercent: 15 },
       '12M': { rent: 749, deposit: 1300, discountPercent: 25 },
     },
   },
@@ -617,7 +617,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Traditional solid wood 2-door wardrobe with brass finish hardware, heavy-duty stainless steel clothes rail, and bottom storage shelf.',
     prices: {
       '3M': { rent: 746, deposit: 1100, discountPercent: 10 },
-      '6M': { rent: 675, deposit: 1100, discountPercent: 18 },
+      '6M': { rent: 694, deposit: 1100, discountPercent: 15 },
       '12M': { rent: 649, deposit: 1100, discountPercent: 25 },
     },
   },
@@ -639,7 +639,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Industrial open-shelf storage bookcase with 4 deep tiers, anti-topple wall anchor kit, and scratch-resistant feet.',
     prices: {
       '3M': { rent: 401, deposit: 600, discountPercent: 10 },
-      '6M': { rent: 363, deposit: 600, discountPercent: 18 },
+      '6M': { rent: 373, deposit: 600, discountPercent: 15 },
       '12M': { rent: 349, deposit: 600, discountPercent: 25 },
     },
   },
@@ -661,7 +661,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Chic bedside side table featuring 3 smooth roller-glide drawers for books, chargers, and personal accessories.',
     prices: {
       '3M': { rent: 286, deposit: 400, discountPercent: 10 },
-      '6M': { rent: 259, deposit: 400, discountPercent: 18 },
+      '6M': { rent: 266, deposit: 400, discountPercent: 15 },
       '12M': { rent: 249, deposit: 400, discountPercent: 25 },
     },
   },
@@ -685,7 +685,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Corner workstation with dedicated dual-monitor space, built-in power strip grommets, and headset hook. Perfect for WFH setups.',
     prices: {
       '3M': { rent: 804, deposit: 1200, discountPercent: 10 },
-      '6M': { rent: 727, deposit: 1200, discountPercent: 18 },
+      '6M': { rent: 748, deposit: 1200, discountPercent: 15 },
       '12M': { rent: 699, deposit: 1200, discountPercent: 25 },
     },
   },
@@ -707,7 +707,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Sleek Scandinavian study table with tapered wooden legs and two discreet slim pullout organizer drawers.',
     prices: {
       '3M': { rent: 574, deposit: 900, discountPercent: 10 },
-      '6M': { rent: 519, deposit: 900, discountPercent: 18 },
+      '6M': { rent: 534, deposit: 900, discountPercent: 15 },
       '12M': { rent: 499, deposit: 900, discountPercent: 25 },
     },
   },
@@ -731,7 +731,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Cinematic 55-inch Ultra HD LED screen with Dolby Vision, HDR10+, 30W Dolby Atmos speakers, and built-in Chromecast.',
     prices: {
       '3M': { rent: 1379, deposit: 2200, discountPercent: 10 },
-      '6M': { rent: 1247, deposit: 2200, discountPercent: 18 },
+      '6M': { rent: 1283, deposit: 2200, discountPercent: 15 },
       '12M': { rent: 1199, deposit: 2200, discountPercent: 25 },
     },
   },
@@ -755,7 +755,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Slim vertical digital tower air cooler with touch LED panel, dust filter, timer control, and silent high-throw blower technology.',
     prices: {
       '3M': { rent: 459, deposit: 750, discountPercent: 10 },
-      '6M': { rent: 415, deposit: 750, discountPercent: 18 },
+      '6M': { rent: 427, deposit: 750, discountPercent: 15 },
       '12M': { rent: 399, deposit: 750, discountPercent: 25 },
     },
   },
@@ -779,7 +779,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     description: 'Compact personal bar fridge with dedicated chiller zone, reversible door, recessed handle, and ultra-silent operation under 38dB.',
     prices: {
       '3M': { rent: 459, deposit: 700, discountPercent: 10 },
-      '6M': { rent: 415, deposit: 700, discountPercent: 18 },
+      '6M': { rent: 427, deposit: 700, discountPercent: 15 },
       '12M': { rent: 399, deposit: 700, discountPercent: 25 },
     },
   },

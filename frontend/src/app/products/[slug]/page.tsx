@@ -211,7 +211,7 @@ export default function ProductDetailPage({
                   {selectedTenure === '12M'
                     ? `Save ${currentPrice.discountPercent ?? 25}% (Best Value)`
                     : selectedTenure === '6M'
-                    ? `Save ${currentPrice.discountPercent ?? 18}% (Mid-Term Deal)`
+                    ? `Save ${currentPrice.discountPercent ?? 15}% (Mid-Term Deal)`
                     : `Save ${currentPrice.discountPercent ?? 10}% (Short-Term Offer)`}
                 </span>
               </div>
@@ -220,7 +220,7 @@ export default function ProductDetailPage({
                 {(['3M', '6M', '12M'] as const).map((tenure) => {
                   const tPrice = product.prices[tenure];
                   const discount =
-                    tPrice.discountPercent ?? (tenure === '12M' ? 25 : tenure === '6M' ? 18 : 10);
+                    tPrice.discountPercent ?? (tenure === '12M' ? 25 : tenure === '6M' ? 15 : 10);
                   const isSelected = selectedTenure === tenure;
                   return (
                     <button

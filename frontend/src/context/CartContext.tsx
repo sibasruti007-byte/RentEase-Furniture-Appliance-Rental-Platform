@@ -181,7 +181,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 (newTenure === 3
                   ? Math.round(item.monthlyRent * 1.15)
                   : newTenure === 6
-                  ? Math.round(item.monthlyRent * 1.04)
+                  ? Math.round(item.monthlyRent * 1.07)
                   : item.monthlyRent);
           return {
             ...item,

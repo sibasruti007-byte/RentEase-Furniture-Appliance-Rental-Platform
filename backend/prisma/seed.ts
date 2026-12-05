@@ -776,7 +776,7 @@ async function main() {
         tenures: {
           create: [
             { months: 3, monthlyRent: Math.round(item.monthlyRent * 1.15), discountPercent: 10 },
-            { months: 6, monthlyRent: Math.round(item.monthlyRent * 1.04), discountPercent: 18 },
+            { months: 6, monthlyRent: Math.round(item.monthlyRent * 1.07), discountPercent: 15 },
             { months: 12, monthlyRent: item.monthlyRent, discountPercent: 25 },
           ],
         },
